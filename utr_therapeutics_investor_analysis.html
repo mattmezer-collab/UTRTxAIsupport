@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTR Therapeutics: Investment Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d0d12;
+      --bg-secondary: #14141c;
+      --bg-tertiary: #1a1a24;
+      --accent-cyan: #00d4aa;
+      --accent-orange: #ff6b35;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --text-primary: #e8e8ed;
+      --text-secondary: #9898a8;
+      --text-muted: #5a5a6e;
+      --border: rgba(255,255,255,0.08);
+      --glow: rgba(0,212,170,0.15);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Source Serif 4', Georgia, serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    
+    /* Header */
+    header {
+      padding: 60px 0 40px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(0,212,170,0.03) 0%, transparent 100%);
+    }
+    
+    .header-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 16px;
+    }
+    
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+    
+    .thesis-box {
+      margin-top: 40px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(139,92,246,0.08));
+      border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 8px;
+    }
+    
+    .thesis-box h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 12px;
+    }
+    
+    /* Navigation */
+    .nav-container {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,13,18,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    
+    .nav-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding: 10px 18px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    
+    .nav-tab:hover { border-color: var(--accent-cyan); color: var(--text-primary); }
+    .nav-tab.active { 
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: var(--bg-primary);
+    }
+    
+    /* Sections */
+    .section { display: none; padding: 48px 0; }
+    .section.active { display: block; }
+    
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--accent-cyan);
+      display: inline-block;
+    }
+    
+    h3 {
+      font-size: 1.25rem;
+      color: var(--accent-cyan);
+      margin: 32px 0 16px;
+    }
+    
+    h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin: 24px 0 12px;
+    }
+    
+    p { margin-bottom: 16px; }
+    
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+    }
+    
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    
+    .card-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+    
+    .badge.phase1 { background: rgba(59,130,246,0.2); color: var(--accent-blue); }
+    .badge.phase2 { background: rgba(139,92,246,0.2); color: var(--accent-purple); }
+    .badge.preclinical { background: rgba(255,107,53,0.2); color: var(--accent-orange); }
+    .badge.ind { background: rgba(0,212,170,0.2); color: var(--accent-cyan); }
+    
+    /* Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 14px;
+    }
+    
+    .data-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 12px 16px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .data-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    
+    .data-table tr:hover td { background: rgba(0,212,170,0.03); }
+    
+    /* Mechanism Diagram */
+    .mechanism-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      margin: 24px 0;
+      overflow-x: auto;
+    }
+    
+    .mech-step {
+      text-align: center;
+      min-width: 140px;
+    }
+    
+    .mech-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 24px;
+      background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-primary));
+      border: 2px solid var(--accent-cyan);
+    }
+    
+    .mech-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .mech-arrow {
+      color: var(--text-muted);
+      font-size: 20px;
+    }
+    
+    /* Highlight Boxes */
+    .highlight {
+      padding: 20px 24px;
+      border-left: 3px solid var(--accent-cyan);
+      background: linear-gradient(90deg, rgba(0,212,170,0.08), transparent);
+      margin: 24px 0;
+      border-radius: 0 6px 6px 0;
+    }
+    
+    .highlight.warning {
+      border-left-color: var(--accent-orange);
+      background: linear-gradient(90deg, rgba(255,107,53,0.08), transparent);
+    }
+    
+    .highlight.positive {
+      border-left-color: #22c55e;
+      background: linear-gradient(90deg, rgba(34,197,94,0.08), transparent);
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+    
+    /* Competitive Matrix */
+    .comp-matrix {
+      overflow-x: auto;
+      margin: 24px 0;
+    }
+    
+    .comp-matrix table {
+      width: 100%;
+      min-width: 800px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    
+    .comp-matrix th, .comp-matrix td {
+      padding: 12px 14px;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    
+    .comp-matrix th {
+      background: var(--bg-tertiary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    
+    .comp-matrix .company-col { min-width: 140px; font-weight: 600; }
+    
+    .rating {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    
+    .rating.high { background: #22c55e; }
+    .rating.medium { background: #f59e0b; }
+    .rating.low { background: #ef4444; }
+    .rating.unknown { background: var(--text-muted); }
+    
+    /* Accordion */
+    .accordion { margin: 20px 0; }
+    
+    .accordion-item {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    
+    .accordion-header {
+      padding: 16px 20px;
+      background: var(--bg-secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    
+    .accordion-header:hover { background: var(--bg-tertiary); }
+    
+    .accordion-toggle {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-cyan);
+      transition: transform 0.2s;
+    }
+    
+    .accordion-content {
+      display: none;
+      padding: 20px;
+      background: var(--bg-primary);
+      border-top: 1px solid var(--border);
+    }
+    
+    .accordion-item.open .accordion-content { display: block; }
+    .accordion-item.open .accordion-toggle { transform: rotate(45deg); }
+    
+    /* Molecule Visualization */
+    .molecule-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 24px;
+      background: var(--bg-secondary);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    
+    .mol-segment {
+      padding: 10px 14px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    
+    .mol-cap { background: #1e3a5f; border: 1px solid #3b82f6; }
+    .mol-utr5 { background: #1e3a3a; border: 1px solid #14b8a6; }
+    .mol-cds { background: #3b1e4a; border: 1px solid #a855f7; }
+    .mol-utr3 { background: #4a1e1e; border: 1px solid #ef4444; }
+    .mol-utr3.target { background: #4a3a1e; border: 2px solid #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.3); }
+    .mol-polya { background: #2a2a2a; border: 1px solid #6b7280; }
+    
+    /* Risk Matrix */
+    .risk-table {
+      width: 100%;
+      margin: 24px 0;
+    }
+    
+    .risk-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 120px;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    
+    .risk-category {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .risk-level {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 3px;
+      text-align: center;
+    }
+    
+    .risk-level.high { background: rgba(239,68,68,0.2); color: #ef4444; }
+    .risk-level.medium { background: rgba(245,158,11,0.2); color: #f59e0b; }
+    .risk-level.low { background: rgba(34,197,94,0.2); color: #22c55e; }
+    
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      max-width: 500px;
+    }
+    
+    .footer-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .risk-row { grid-template-columns: 1fr; gap: 8px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+    
+    /* Code blocks */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: var(--bg-tertiary);
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: var(--accent-cyan);
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin: 16px 0;
+      padding-left: 24px;
+    }
+    
+    li {
+      margin-bottom: 8px;
+    }
+    
+    li::marker {
+      color: var(--accent-cyan);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-meta">Investment Analysis • IND-Stage Oncology</div>
+      <h1>UTR Therapeutics Inc.</h1>
+      <p class="subtitle">First-in-class RNA Overwriting platform targeting c-MYC through 3′UTR-mediated mRNA destabilization. A deep-dive for oncology-focused biotech investors.</p>
+      
+      <div class="thesis-box">
+        <h3>Investment Thesis Summary</h3>
+        <p><strong>Bull case:</strong> Novel MOA with tumor-selective degradation via PELO-EXOSC4-RPL3 pathway differentially expressed in cancer; c-MYC is implicated in 70%+ of cancers with zero approved direct inhibitors; 100% pCR at high dose in preclinical pancreatic models; proprietary IO-nanocage delivery achieving >24h serum t½; first-mover advantage in 3′UTR engineering space.</p>
+        <p style="margin-top: 12px;"><strong>Bear case:</strong> Unproven in humans; IND-stage with Phase 1 not yet initiated; delivery to metastatic sites requires clinical validation; competitive landscape evolving with Omega (OTX-2002) and Peptomyc (OMO-103) in clinic; limited funding history; regulatory pathway for novel RNA modality uncertain.</p>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="nav-container">
+    <div class="container">
+      <div class="nav-tabs">
+        <div class="nav-tab active" data-section="mechanism">Mechanism</div>
+        <div class="nav-tab" data-section="preclinical">Preclinical Data</div>
+        <div class="nav-tab" data-section="competitive">Competitive Landscape</div>
+        <div class="nav-tab" data-section="pipeline">Pipeline & Delivery</div>
+        <div class="nav-tab" data-section="valuation">Valuation Framework</div>
+        <div class="nav-tab" data-section="risks">Risk Analysis</div>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="container">
+    <!-- MECHANISM SECTION -->
+    <section id="mechanism" class="section active">
+      <h2>Molecular Mechanism</h2>
+      
+      <h3>The c-MYC Problem: Why 40 Years of Drug Development Failed</h3>
+      <p>c-MYC is overexpressed in approximately 70% of human cancers and functions as a master transcriptional regulator controlling proliferation, metabolism, apoptosis evasion, and immune escape. Despite its central role in oncogenesis, no direct c-MYC inhibitor has achieved FDA approval due to:</p>
+      
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Intrinsically Disordered Protein</div>
+          <p style="font-size: 14px; color: var(--text-secondary);">c-MYC lacks defined binding pockets amenable to small molecule inhibition. The bHLH-LZ domain mediates protein-protein interactions with MAX, presenting large, flat surfaces rather than druggable cavities.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Essential in Normal Tissues</div>
+          <p style="font-size: 14px; color: var(--text-secondary);">c-MYC regulates cell cycle progression in healthy proliferating tissues. Prior approaches (BET inhibitors, CDK9 inhibitors) showed dose-limiting toxicities due to lack of tumor selectivity.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Short Protein Half-Life</div>
+          <p style="font-size: 14px; color: var(--text-secondary);">c-MYC protein t½ ≈ 20-30 minutes necessitates constant transcription/translation. This dynamic turnover paradoxically makes mRNA-level intervention potentially more effective than protein targeting.</p>
+        </div>
+      </div>
+      
+      <h3>UTR's Innovation: 3′UTR-Mediated mRNA Destabilization</h3>
+      
+      <h4>mRNA Architecture & The 3′UTR</h4>
+      <div class="molecule-diagram">
+        <div class="mol-segment mol-cap">m⁷G Cap</div>
+        <div class="mol-segment mol-utr5">5′ UTR</div>
+        <div class="mol-segment mol-cds">Coding Sequence (c-MYC)</div>
+        <div class="mol-segment mol-utr3 target">3′ UTR (poly-U)</div>
+        <div class="mol-segment mol-polya">Poly-A Tail</div>
+      </div>
+      <p style="text-align: center; font-size: 13px; color: var(--text-muted);">The 3′UTR contains AU-rich elements (AREs) and poly-U sequences that regulate mRNA stability. UTR Therapeutics targets these stabilizing elements.</p>
+      
+      <h4>Key Discovery</h4>
+      <div class="highlight">
+        <p><strong>Observation:</strong> c-MYC mRNA in cancer cells contains stabilizing poly-U sequences within the 3′UTR that prevent physiological degradation, enabling persistent overexpression.</p>
+        <p style="margin-top: 12px;"><strong>Innovation:</strong> By engineering these poly-U elements into destabilized forms under control of the DCP1A de-capping promoter, UTR's constructs bind target mRNA and redirect it to degradation pathways.</p>
+      </div>
+      
+      <h4>Mechanistic Pathway</h4>
+      <div class="mechanism-flow">
+        <div class="mech-step">
+          <div class="mech-icon">💊</div>
+          <div class="mech-label">Drug-IO Nanocage<br>Complex Enters Cell</div>
+        </div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step">
+          <div class="mech-icon">🎯</div>
+          <div class="mech-label">Binds c-MYC mRNA<br>at 3′UTR / In-Frame</div>
+        </div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step">
+          <div class="mech-icon">⏸</div>
+          <div class="mech-label">Ribosome Stalling<br>During Translation</div>
+        </div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step">
+          <div class="mech-icon">🔔</div>
+          <div class="mech-label">PELO-EXOSC4-RPL3<br>Complex Activated</div>
+        </div>
+        <div class="mech-arrow">→</div>
+        <div class="mech-step">
+          <div class="mech-icon">💥</div>
+          <div class="mech-label">Target mRNA<br>Degradation (NMD-like)</div>
+        </div>
+      </div>
+      
+      <h4>Tumor Selectivity Mechanism</h4>
+      <div class="highlight positive">
+        <p><strong>Critical Insight:</strong> The PELO (Pelota), EXOSC4 (Exosome Component 4), and RPL3 (Ribosomal Protein L3) proteins that execute this degradation program are <em>differentially expressed in tumor cells</em> compared to normal healthy cells.</p>
+        <p style="margin-top: 12px;">This provides an inherent therapeutic window: the drug's mechanism fundamentally depends on quality-control machinery upregulated in cancer, achieving tumor selectivity that prior c-MYC approaches could not attain.</p>
+      </div>
+      
+      <h3>Comparison to Other RNA-Targeting Modalities</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Modality</th>
+            <th>Mechanism</th>
+            <th>Key Limitation</th>
+            <th>UTR Advantage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>siRNA / RNAi</strong></td>
+            <td>RISC-mediated cleavage</td>
+            <td>Requires AGO2; liver-tropic delivery; immunogenicity</td>
+            <td>Exploits tumor-specific machinery; not dependent on RISC</td>
+          </tr>
+          <tr>
+            <td><strong>ASOs</strong></td>
+            <td>RNase H or steric block</td>
+            <td>Off-target hybridization; CNS/liver focus</td>
+            <td>Target specificity via 3′UTR recognition motifs</td>
+          </tr>
+          <tr>
+            <td><strong>Epigenetic (OTX-2002)</strong></td>
+            <td>Pre-transcriptional silencing via methylation</td>
+            <td>Genome-wide specificity concerns; reversible</td>
+            <td>Post-transcriptional; more immediate kinetics</td>
+          </tr>
+          <tr>
+            <td><strong>Mini-protein (OMO-103)</strong></td>
+            <td>MYC-MAX dimerization disruption</td>
+            <td>Protein-level; requires tumor penetration; short t½</td>
+            <td>mRNA-level intervention; degrades transcript entirely</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <!-- PRECLINICAL DATA SECTION -->
+    <section id="preclinical" class="section">
+      <h2>Preclinical Data Package</h2>
+      
+      <p>Published peer-reviewed data in <em>Frontiers in Pharmacology</em> (Sept 2025) and <em>Cancers</em> (2024) support the IND submission for UTRxM1-18.</p>
+      
+      <h3>Efficacy: Pancreatic Cancer Models</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">100%</div>
+          <div class="stat-label">Complete pathological response at highest dose</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Dose-dep.</div>
+          <div class="stat-label">Tumor regression observed across dose levels</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Sig. ↓</div>
+          <div class="stat-label">Liver, lung, brain metastasis inhibition</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">0 DLT</div>
+          <div class="stat-label">No dose-limiting toxicities at any dose</div>
+        </div>
+      </div>
+      
+      <h4>Key Findings from Published Studies</h4>
+      <div class="accordion">
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Target Engagement & c-MYC Knockdown</span>
+            <span class="accordion-toggle">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>qPCR analysis demonstrated dose-dependent reduction in c-MYC transcript levels in MIA-Paca-2 pancreatic cancer cells. The destabilized 3′UTR construct directly engaged target mRNA recognition sites, validated by RNA transcript technologies. Delta CT normalization confirmed significant c-MYC mRNA reduction relative to GAPDH controls.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Downstream Pathway Modulation</span>
+            <span class="accordion-toggle">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Beyond c-MYC knockdown, treatment resulted in degradation of the c-MYC-STAT5A/B-PD-L1 complex. This suggests potential synergy with checkpoint inhibitors, as PD-L1 downregulation could enhance T-cell mediated tumor killing. Immunofluorescence confirmed reduced STAT5A/5B and c-MYC protein in primary tumors.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Metastasis Inhibition</span>
+            <span class="accordion-toggle">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>IO-nanocage complexed UTRxM1-18 demonstrated penetration of metastatic sites in liver, lung, and brain. Prussian blue staining identified iron oxide nanocages in these tissues, confirming biodistribution. Metastatic burden was significantly reduced compared to vehicle controls.</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Survival Outcomes (TNBC Model)</span>
+            <span class="accordion-toggle">+</span>
+          </div>
+          <div class="accordion-content">
+            <p>Kaplan-Meier analysis in triple-negative breast cancer xenograft models showed significantly prolonged survival with 3′UTRMYC1-18 treatment (p < 0.0001 vs. controls). The survival benefit correlated with c-MYC and STAT5A/B reduction in primary tumors.</p>
+          </div>
+        </div>
+      </div>
+      
+      <h3>Pharmacokinetics</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Value</th>
+            <th>Significance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Serum Half-Life</td>
+            <td><strong>>24 hours</strong></td>
+            <td>Dramatically exceeds conventional RNA therapeutics (minutes to hours); enables weekly dosing potential</td>
+          </tr>
+          <tr>
+            <td>Tumor Biodistribution</td>
+            <td>Confirmed via Prussian blue</td>
+            <td>IO-nanocage delivers payload to primary tumor and metastatic sites</td>
+          </tr>
+          <tr>
+            <td>Stability</td>
+            <td>RT, 4°C, -20°C</td>
+            <td>Drug-conjugate stable across storage conditions; favorable for manufacturing</td>
+          </tr>
+          <tr>
+            <td>Drug:Nanocage Ratio</td>
+            <td>1:1 complexation</td>
+            <td>Conjugates incubated overnight before use</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>Cancer Types Tested</h3>
+      <p>The platform has demonstrated activity across 17+ cancer types:</p>
+      <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <div class="stat-card"><div class="stat-label">Triple-Negative Breast</div></div>
+        <div class="stat-card"><div class="stat-label">Pancreatic</div></div>
+        <div class="stat-card"><div class="stat-label">Colorectal</div></div>
+        <div class="stat-card"><div class="stat-label">Ovarian</div></div>
+        <div class="stat-card"><div class="stat-label">Non-Small Cell Lung</div></div>
+        <div class="stat-card"><div class="stat-label">Prostate</div></div>
+        <div class="stat-card"><div class="stat-label">Lymphomas</div></div>
+        <div class="stat-card"><div class="stat-label">Leukemias</div></div>
+        <div class="stat-card"><div class="stat-label">Pediatric Cancers</div></div>
+        <div class="stat-card"><div class="stat-label">Osteosarcoma</div></div>
+      </div>
+    </section>
+    
+    <!-- COMPETITIVE LANDSCAPE -->
+    <section id="competitive" class="section">
+      <h2>Competitive Landscape</h2>
+      
+      <p>The c-MYC targeting space has seen renewed activity after decades of failure. Three modalities are now in clinical development, with UTR representing a differentiated post-transcriptional approach.</p>
+      
+      <h3>Direct c-MYC Targeting: Clinical Stage Competitors</h3>
+      
+      <div class="comp-matrix">
+        <table>
+          <thead>
+            <tr>
+              <th class="company-col">Company / Asset</th>
+              <th>Modality</th>
+              <th>Stage</th>
+              <th>MOA Level</th>
+              <th>Clinical Data</th>
+              <th>Tumor Selectivity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="company-col">UTR Therapeutics<br><code>UTRxM1-18</code></td>
+              <td>3′UTR mRNA destabilization</td>
+              <td><span class="badge ind">IND Filed</span></td>
+              <td>Post-transcriptional (mRNA)</td>
+              <td>Preclinical: 100% pCR in pancreatic models</td>
+              <td><span class="rating high"></span> PELO/EXOSC4/RPL3 differential expression</td>
+            </tr>
+            <tr>
+              <td class="company-col">Omega Therapeutics<br><code>OTX-2002</code></td>
+              <td>Epigenomic controller (LNP-mRNA)</td>
+              <td><span class="badge phase1">Phase 1/2</span></td>
+              <td>Pre-transcriptional (DNA methylation)</td>
+              <td>~55% MYC mRNA reduction at d7; well-tolerated; no DLTs</td>
+              <td><span class="rating medium"></span> LNP hepatotropic; epigenome specificity TBD</td>
+            </tr>
+            <tr>
+              <td class="company-col">Peptomyc<br><code>OMO-103</code></td>
+              <td>Cell-penetrating mini-protein</td>
+              <td><span class="badge phase2">Phase 1b/2</span></td>
+              <td>Protein (MYC-MAX disruption)</td>
+              <td>Ph1: Safe; SD in 50% evaluable pts; 1 PDAC pt with 49% tumor reduction</td>
+              <td><span class="rating medium"></span> Cell penetration demonstrated; no intrinsic selectivity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <h3>Detailed Competitor Analysis</h3>
+      
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Omega Therapeutics (OMGA)</div>
+            <div class="badge phase1">Phase 1/2</div>
+          </div>
+          <h4>Key Data</h4>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>OTX-2002 showed ~55% MYC mRNA reduction 7 days post-dose</li>
+            <li>Epigenetic methylation changes durable through 2-week dosing interval</li>
+            <li>No DLTs observed; IRRs (26%) consistent with LNP profile</li>
+            <li>Orphan drug designation for HCC</li>
+          </ul>
+          <h4>Investment Considerations</h4>
+          <p style="font-size: 14px; color: var(--text-secondary);">Public company (NASDAQ: OMGA) with Flagship Pioneering backing. Market cap provides valuation reference for RNA-based MYC targeting. Key question: Will pre-transcriptional approach achieve tumor selectivity without genome-wide methylation effects?</p>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Peptomyc (OMO-103)</div>
+            <div class="badge phase2">Phase 1b/2</div>
+          </div>
+          <h4>Key Data</h4>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>Nature Medicine publication (Feb 2024): Safe in 22 pts; SD in ~50%</li>
+            <li>One PDAC patient achieved 49% tumor reduction</li>
+            <li>Tumor penetration confirmed via mass spec in biopsies</li>
+            <li>Now in Phase 2 for osteosarcoma (Dec 2024)</li>
+          </ul>
+          <h4>Investment Considerations</h4>
+          <p style="font-size: 14px; color: var(--text-secondary);">Private (VHIO/ICREA spin-off). First MYC inhibitor with published Ph1 efficacy data. Protein-level approach may face challenges with target engagement kinetics given MYC's short half-life. 2025 osteosarcoma data will be catalytic.</p>
+        </div>
+      </div>
+      
+      <h3>Indirect MYC Targeting Approaches</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Approach</th>
+            <th>Examples</th>
+            <th>Stage</th>
+            <th>Limitations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BET Inhibitors</strong></td>
+            <td>JQ1, OTX-015, Birabresib</td>
+            <td>Ph1/2 (multiple failed)</td>
+            <td>Thrombocytopenia; GI toxicity; incomplete MYC suppression</td>
+          </tr>
+          <tr>
+            <td><strong>CDK9 Inhibitors</strong></td>
+            <td>KB-0742, Atuveciclib</td>
+            <td>Ph1/2</td>
+            <td>Global transcription effects; narrow therapeutic window</td>
+          </tr>
+          <tr>
+            <td><strong>G-quadruplex Stabilizers</strong></td>
+            <td>TMPyP4, BRACO-19</td>
+            <td>Preclinical</td>
+            <td>Selectivity for MYC G4 vs. other G4s; delivery challenges</td>
+          </tr>
+          <tr>
+            <td><strong>Synthetic Lethality</strong></td>
+            <td>MKLP2 inhibitors (Anticancer Bioscience)</td>
+            <td>IND-ready</td>
+            <td>Indirect; requires MYC-high biomarker selection</td>
+          </tr>
+          <tr>
+            <td><strong>PROTACs</strong></td>
+            <td>Various academic programs</td>
+            <td>Preclinical</td>
+            <td>Disordered protein complicates E3 ligase recruitment</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>UTR's Competitive Positioning</h3>
+      <div class="highlight">
+        <p><strong>Differentiation:</strong> UTR is the only company targeting c-MYC at the mRNA level via engineered 3′UTR destabilization. This approach offers:</p>
+        <ul>
+          <li><strong>Tumor selectivity</strong> via PELO-EXOSC4-RPL3 differential expression (not dependent on delivery alone)</li>
+          <li><strong>Complete transcript degradation</strong> vs. transient protein inhibition or epigenetic silencing</li>
+          <li><strong>Platform extensibility</strong> to other "undruggable" targets (MYCN, TEAD1, YAP1, ERBB2)</li>
+          <li><strong>Proprietary delivery</strong> with IO-nanocage achieving >24h serum t½ and metastatic penetration</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- PIPELINE & DELIVERY -->
+    <section id="pipeline" class="section">
+      <h2>Pipeline & Delivery System</h2>
+      
+      <h3>Lead Program: UTRxM1-18</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Target</td><td>c-MYC mRNA (3′UTR poly-U destabilization)</td></tr>
+          <tr><td>Indications</td><td>TNBC, Pancreatic, Colorectal, Ovarian (initial Phase 1)</td></tr>
+          <tr><td>Status</td><td>IND submitted May 2025; Pre-IND feedback received July 2024</td></tr>
+          <tr><td>Phase 1 Start</td><td>2026 (pending FDA clearance)</td></tr>
+          <tr><td>Delivery</td><td>Proprietary iron-oxide nanocage (IV)</td></tr>
+        </tbody>
+      </table>
+      
+      <h3>Pipeline Expansion: Platform Targets</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">MYCN</div>
+            <div class="badge preclinical">Preclinical</div>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">Pediatric neuroblastoma driver. MYCN amplification associated with high-risk disease and poor prognosis. Same 3′UTR engineering approach applicable.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">TEAD1 / YAP1</div>
+            <div class="badge preclinical">Preclinical</div>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">Hippo pathway effectors; pan-cancer relevance. AACR abstract (2024) showed engineered destabilized 3′UTR of TEAD1 degrades TEAD1 mRNA and YAP1 interactors across breast, prostate, ovarian, pancreatic cancers.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">ERBB2 (HER2)</div>
+            <div class="badge preclinical">Preclinical</div>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">Drug-resistant HER2+ breast cancer and NSCLC. Nanocage-delivered destabilized 3′UTR ARE of ERBB2 showed tumor growth inhibition in osimertinib-resistant and trastuzumab-resistant models.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Non-Oncology</div>
+            <div class="badge preclinical">Discovery</div>
+          </div>
+          <p style="font-size: 14px; color: var(--text-secondary);">Platform applicability to obesity, MASH (metabolic dysfunction-associated steatohepatitis), and neurodegenerative disease (including Alzheimer's) under exploration.</p>
+        </div>
+      </div>
+      
+      <h3>Iron Oxide Nanocage Delivery System</h3>
+      <p>The proprietary IO-nanocage addresses critical limitations of conventional RNA delivery (rapid clearance, liver tropism, poor tumor penetration).</p>
+      
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>UTR IO-Nanocage</th>
+            <th>Conventional LNP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Serum Half-Life</td>
+            <td><strong>>24 hours</strong></td>
+            <td>Minutes to hours</td>
+          </tr>
+          <tr>
+            <td>Primary Biodistribution</td>
+            <td>Tumor + metastatic sites</td>
+            <td>Liver-tropic (80-90%)</td>
+          </tr>
+          <tr>
+            <td>Metastatic Penetration</td>
+            <td>Confirmed (liver, lung, brain)</td>
+            <td>Limited</td>
+          </tr>
+          <tr>
+            <td>Imaging Compatibility</td>
+            <td>MRI-visible (iron oxide)</td>
+            <td>Not inherent</td>
+          </tr>
+          <tr>
+            <td>Immunogenicity</td>
+            <td>TBD in humans</td>
+            <td>IRRs common (20-30%)</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="highlight">
+        <p><strong>Delivery as Differentiator:</strong> Iron oxide nanoparticles have extensive precedent (ferumoxytol FDA-approved for anemia; multiple MRI contrast agents). The nanocage format enables:</p>
+        <ul>
+          <li>Protection of RNA payload from nuclease degradation</li>
+          <li>Superparamagnetic properties for potential magnetic targeting and MRI tracking</li>
+          <li>Endosomal escape via pH-dependent iron ion release and Fenton reaction</li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- VALUATION FRAMEWORK -->
+    <section id="valuation" class="section">
+      <h2>Valuation Framework</h2>
+      
+      <h3>Comparable Transaction Analysis</h3>
+      <p>IND-stage oncology assets with novel mechanisms have commanded significant valuations in recent transactions:</p>
+      
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Transaction</th>
+            <th>Stage</th>
+            <th>Value</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Capstan → AbbVie (2025)</td>
+            <td>Phase 1 (first patient dosed)</td>
+            <td>Up to $2.1B</td>
+            <td>In vivo CAR-T; novel LNP platform</td>
+          </tr>
+          <tr>
+            <td>Aiolos → GSK (2024)</td>
+            <td>Phase 2-ready</td>
+            <td>$1B upfront + $400M milestones</td>
+            <td>Anti-TSLP antibody</td>
+          </tr>
+          <tr>
+            <td>Eli Lilly → Genetic Leap (2024)</td>
+            <td>Preclinical platform</td>
+            <td>Up to $409M</td>
+            <td>AI-driven RNA drug discovery</td>
+          </tr>
+          <tr>
+            <td>Novartis → Shanghai Argo (2024)</td>
+            <td>Multi-program RNAi</td>
+            <td>Up to $4.1B</td>
+            <td>Cardiovascular RNAi platform</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>Public Comparable: Omega Therapeutics</h3>
+      <p>Omega (NASDAQ: OMGA) provides the closest public reference for RNA-based MYC targeting:</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">~$50-100M</div>
+          <div class="stat-label">Recent market cap range (volatile)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Phase 1/2</div>
+          <div class="stat-label">OTX-2002 clinical stage</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Flagship</div>
+          <div class="stat-label">Pioneering backing</div>
+        </div>
+      </div>
+      
+      <div class="highlight warning">
+        <p><strong>Valuation Challenges:</strong> UTR is private, pre-revenue, and IND-stage. Key valuation drivers will be:</p>
+        <ul>
+          <li>IND clearance and Phase 1 initiation (de-risking event)</li>
+          <li>Initial safety/PK data from first-in-human study</li>
+          <li>Target engagement biomarkers confirming MOA in patients</li>
+          <li>Partnership interest from strategic pharma (validation of platform)</li>
+        </ul>
+      </div>
+      
+      <h3>Market Opportunity</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Indication</th>
+            <th>US Incidence (Annual)</th>
+            <th>c-MYC Prevalence</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Triple-Negative Breast Cancer</td>
+            <td>~50,000</td>
+            <td>~70%</td>
+            <td>High unmet need; ADCs gaining share</td>
+          </tr>
+          <tr>
+            <td>Pancreatic Adenocarcinoma</td>
+            <td>~64,000</td>
+            <td>~70%</td>
+            <td>5-year survival <12%; urgent need</td>
+          </tr>
+          <tr>
+            <td>Colorectal Cancer</td>
+            <td>~150,000</td>
+            <td>~50-70%</td>
+            <td>Later-line opportunity</td>
+          </tr>
+          <tr>
+            <td>Ovarian Cancer</td>
+            <td>~20,000</td>
+            <td>~50%</td>
+            <td>PARP resistance growing</td>
+          </tr>
+          <tr>
+            <td><strong>Total c-MYC Addressable</strong></td>
+            <td colspan="3">~70% of all human cancers = massive TAM if platform validated</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>Investment Milestones & Catalysts</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Milestone</th>
+            <th>Expected Timing</th>
+            <th>Value Inflection</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>FDA IND Clearance</td>
+            <td>Late 2025 / Early 2026</td>
+            <td>De-risks regulatory pathway; enables Phase 1</td>
+          </tr>
+          <tr>
+            <td>Phase 1 First Patient Dosed</td>
+            <td>2026</td>
+            <td>Major catalyst; comparable to Capstan valuation event</td>
+          </tr>
+          <tr>
+            <td>Initial Safety/PK Data</td>
+            <td>2026-2027</td>
+            <td>Validates delivery system in humans; serum t½ confirmation</td>
+          </tr>
+          <tr>
+            <td>Target Engagement Biomarkers</td>
+            <td>2027</td>
+            <td>c-MYC mRNA reduction in patient biopsies</td>
+          </tr>
+          <tr>
+            <td>Preliminary Efficacy Signals</td>
+            <td>Q2-Q3 2027</td>
+            <td>SD/PR in any patient = significant validation</td>
+          </tr>
+          <tr>
+            <td>Strategic Partnership</td>
+            <td>Any time</td>
+            <td>Major pharma validation; non-dilutive capital</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <!-- RISK ANALYSIS -->
+    <section id="risks" class="section">
+      <h2>Risk Analysis</h2>
+      
+      <div class="risk-table">
+        <div class="risk-row" style="border-bottom: none; font-weight: 600; color: var(--text-muted); font-size: 12px;">
+          <div>RISK CATEGORY</div>
+          <div>DESCRIPTION</div>
+          <div style="text-align: center;">SEVERITY</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Clinical Translation</div>
+          <div>Preclinical efficacy (100% pCR in mice) often fails to translate to humans. The PELO-EXOSC4-RPL3 differential expression hypothesis requires clinical validation. Prior c-MYC programs (BET inhibitors) showed activity in xenografts but failed clinically.</div>
+          <div class="risk-level high">HIGH</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Delivery Validation</div>
+          <div>IO-nanocage >24h serum t½ demonstrated in mice; human PK unknown. Iron oxide accumulation in non-target tissues (liver, spleen) could limit dosing. Potential for iron overload with repeat dosing needs evaluation.</div>
+          <div class="risk-level high">HIGH</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Competitive Dynamics</div>
+          <div>Omega (OTX-2002) and Peptomyc (OMO-103) have clinical data and will reach proof-of-concept ahead of UTR. If either demonstrates clear efficacy, the "race to MYC" may narrow the opportunity. However, distinct MOAs may allow coexistence.</div>
+          <div class="risk-level medium">MEDIUM</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Regulatory Uncertainty</div>
+          <div>Novel RNA modality may face non-standard regulatory requirements. FDA Pre-IND feedback was reportedly positive, but CMC for IO-nanocage RNA conjugates is complex. Manufacturing scale-up and characterization will be scrutinized.</div>
+          <div class="risk-level medium">MEDIUM</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Funding & Dilution</div>
+          <div>IND-stage company will require significant capital for Phase 1 execution ($20-50M typical). Limited disclosed funding history (XSeed Award from Deerfield/NYCEDC). Series A or partnership needed; dilution risk for early investors.</div>
+          <div class="risk-level medium">MEDIUM</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">IP & Freedom to Operate</div>
+          <div>3′UTR engineering for mRNA destabilization appears novel, but adjacent patents in mRNA therapeutics, iron oxide nanoparticles, and RNA degradation machinery exist. FTO analysis recommended before major investment.</div>
+          <div class="risk-level medium">MEDIUM</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Team Execution</div>
+          <div>Small team (~6 FTEs per reports). CEO Dr. Awah has strong scientific credentials (40 Under 40 in Cancer award) but company is first-time biotech. Advisors include Prof. Kevin Struhl (Harvard) as co-inventor.</div>
+          <div class="risk-level low">LOW</div>
+        </div>
+        
+        <div class="risk-row">
+          <div class="risk-category">Target Biology</div>
+          <div>c-MYC is well-validated as oncogenic driver. The concern is not target validation but therapeutic index. MYC inhibition must spare normal proliferating tissues (GI, bone marrow). UTR's tumor-selective mechanism is the key hypothesis.</div>
+          <div class="risk-level low">LOW</div>
+        </div>
+      </div>
+      
+      <h3>Key Questions for Due Diligence</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-title">Mechanism</div>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>What is the expression ratio of PELO/EXOSC4/RPL3 in target tumors vs. normal tissues?</li>
+            <li>Has off-target mRNA binding been characterized (transcriptome-wide)?</li>
+            <li>What is the kinetics of c-MYC mRNA recovery after treatment withdrawal?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Delivery</div>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>What is the biodistribution profile in NHP (liver/spleen accumulation)?</li>
+            <li>Has repeat-dose iron toxicology been assessed?</li>
+            <li>What is the manufacturing process for drug-nanocage conjugation at scale?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Clinical</div>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>What is the Phase 1 dose escalation design (starting dose, schedule)?</li>
+            <li>What biomarkers will be used for target engagement (circulating c-MYC mRNA, tumor biopsies)?</li>
+            <li>What is the patient selection strategy (c-MYC amplification vs. overexpression)?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Business</div>
+          <ul style="font-size: 14px; color: var(--text-secondary);">
+            <li>What is the current capitalization and cash runway?</li>
+            <li>What is the IP landscape (patents filed, FTO analysis)?</li>
+            <li>What partnerships are being explored (pharma, delivery specialists)?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-note">
+          <strong>Disclaimer:</strong> This analysis is for informational purposes only and does not constitute investment advice. Data sourced from peer-reviewed publications, press releases, and publicly available clinical trial databases. Investors should conduct independent due diligence.
+        </div>
+        <div class="footer-meta">
+          Analysis compiled December 2025<br>
+          UTR Therapeutics Inc. • NYC • IND-Stage
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // Tab navigation
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.section).classList.add('active');
+        window.scrollTo({ top: 200, behavior: 'smooth' });
+      });
+    });
+    
+    // Accordion
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>
